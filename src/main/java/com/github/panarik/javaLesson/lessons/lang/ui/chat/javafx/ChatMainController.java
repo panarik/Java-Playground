@@ -3,8 +3,7 @@ package com.github.panarik.javaLesson.lessons.lang.ui.chat.javafx;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-//import javafx.fxml.FXML;
-//import javafx.fxml.FXMLLoader;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -34,12 +33,16 @@ public class ChatMainController {
     }
 
     public void showAbout(ActionEvent actionEvent) {
-        //            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/scene_about.fxml"));
-//            Parent root1 = fxmlLoader.load();
-        Stage stage = new Stage();
-        stage.setTitle("About");
-//            stage.setScene(new Scene(root1));
-        stage.show();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/scene_about.fxml"));
+            Parent root1 = fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setTitle("About");
+            stage.setScene(new Scene(root1));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void showHelp(ActionEvent actionEvent) throws URISyntaxException, IOException {
@@ -53,8 +56,8 @@ public class ChatMainController {
 
     private void appendTextFromTF() {
         String message = inputField.getText();
-        if(message.isEmpty()) return;
-        chatArea.appendText("Я: "+ message+System.lineSeparator());
+        if (message.isEmpty()) return;
+        chatArea.appendText("Я: " + message + System.lineSeparator());
         inputField.clear();
     }
 }
