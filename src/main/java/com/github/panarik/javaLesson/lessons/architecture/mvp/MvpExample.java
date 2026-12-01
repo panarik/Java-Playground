@@ -20,8 +20,11 @@ import com.github.panarik.javaLesson.lessons.architecture.mvp.view.ConsoleChatVi
 public class MvpExample {
 
     public static void main(String[] args) {
+
         ChatModel model = new ChatModel();
+
         ConsoleChatView view = new ConsoleChatView();
+
         ChatPresenter presenter = new ChatPresenter(model, view);
 
         presenter.start();

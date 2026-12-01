@@ -5,6 +5,22 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
+<!--
+  View в MVC: декларативное описание экрана. Логики здесь нет.
+
+  Как View связывается с Controller (всё делает FXMLLoader в рантайме, через reflection):
+
+  1. fx:controller="..." ниже — полное имя класса контроллера СТРОКОЙ.
+     При load() FXMLLoader делает Class.forName(...) + newInstance()
+     и создаёт объект контроллера сам. В Java-коде он нигде не импортируется.
+     Опечатка в этой строке всплывёт только при запуске, не при компиляции.
+
+  2. fx:id="chatArea" у элемента — FXMLLoader найдёт в контроллере
+     публичное поле с таким же именем и присвоит туда созданный элемент.
+
+  3. onAction="#sendMessage" — FXMLLoader найдёт в контроллере метод
+     sendMessage(ActionEvent) и подпишет его на кнопку.
+-->
 <VBox prefHeight="600" prefWidth="800" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1" fx:controller="com.github.panarik.javaLesson.lessons.architecture.mvc.ChatMainController">
     <children>
         <MenuBar>

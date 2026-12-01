@@ -1,6 +1,6 @@
 plugins {
     id 'java-library' //for set languageVersion
-    id 'org.openjfx.javafxplugin' version '0.0.9'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
     id 'application' //обработка тасок
 }
 

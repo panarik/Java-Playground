@@ -20,15 +20,25 @@ import java.net.URISyntaxException;
 /**
  * Controller в MVC.
  *
- * Что здесь важно для семинара:
+ * ВАЖНО: этот класс нигде не создаётся и не импортируется в Java-коде.
+ * Его имя записано строкой в mvc_scene_chat.fxml (атрибут fx:controller),
+ * и объект создаёт FXMLLoader через reflection в момент load().
+ *
+ * Что здесь важно:
+ *
  *  - Поля chatArea, inputField, btnSendMessage — это элементы View.
- *    JavaFX связывает их с FXML по fx:id. Controller держит View "за руку".
+ *    Их не создаёт этот класс: FXMLLoader присваивает их по fx:id из FXML.
+ *    Поэтому поля объявлены, но нигде не инициализируются.
+ *
  *  - Обработчик sendMessage() сам читает поле ввода и сам пишет в chatArea —
  *    вся логика экрана и прямой доступ к элементам View в одном месте.
  *    Именно это отличает MVC от MVP, где View пассивна.
+ *
+ * Как увидеть связку своими глазами: добавь в класс конструктор с
+ * System.out.println("Controller создан: " + this) — в консоли будет видно,
+ * что объект создаётся в момент loader.load() в MvcApp.
  */
 public class ChatMainController {
-
 
     public TextArea chatArea;
     public ListView onLineUsers;
